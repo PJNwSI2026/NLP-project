@@ -1,6 +1,7 @@
 import heapq
 import math
 from collections import Counter
+from pathlib import Path
 import pandas as pd
 
 
@@ -25,46 +26,57 @@ def generate_huffman_codes(node, current_code, codes):
     generate_huffman_codes(node.right, current_code + "1", codes)
 
 
-with open("../../data/czech_modern_200k_clean.txt", "r", encoding="utf-8") as f:
-    text = f.read().replace(" ", "")
+def main():
+    project_root = Path(__file__).resolve().parents[2]
+    input_file = project_root / "data" / "czech_modern_200k_clean.txt"
+    results_dir = project_root / "results" / "statistical_results"
+    results_dir.mkdir(parents=True, exist_ok=True)
 
-total_chars = len(text)
-freq_dict = Counter(text)
+    with open(input_file, "r", encoding="utf-8") as f:
+        text = f.read().replace(" ", "")
 
-df = pd.DataFrame(freq_dict.items(), columns=["Litera", "Czestosc"])
-df["Prawdopodobienstwo"] = df["Czestosc"] / total_chars
-df = df.sort_values(by="Czestosc", ascending=False).reset_index(drop=True)
+    total_chars = len(text)
+    freq_dict = Counter(text)
 
-frequency = Counter(text)
-heap = [Node(char, freq) for char, freq in frequency.items()]
-heapq.heapify(heap)
+    df = pd.DataFrame(freq_dict.items(), columns=["Litera", "Czestosc"])
+    df["Prawdopodobienstwo"] = df["Czestosc"] / total_chars
+    df = df.sort_values(by="Czestosc", ascending=False).reset_index(drop=True)
 
-while len(heap) > 1:
-    left = heapq.heappop(heap)
-    right = heapq.heappop(heap)
-    merged = Node(None, left.freq + right.freq)
-    merged.left = left
-    merged.right = right
-    heapq.heappush(heap, merged)
+    frequency = Counter(text)
+    heap = [Node(char, freq) for char, freq in frequency.items()]
+    heapq.heapify(heap)
 
-root = heap[0] if heap else None
-huffman_codes = {}
-generate_huffman_codes(root, "", huffman_codes)
+    while len(heap) > 1:
+        left = heapq.heappop(heap)
+        right = heapq.heappop(heap)
+        merged = Node(None, left.freq + right.freq)
+        merged.left = left
+        merged.right = right
+        heapq.heappush(heap, merged)
 
-df["Kod_Huffmana"] = df["Litera"].map(huffman_codes)
-df["Dlugosc_kodu"] = df["Kod_Huffmana"].apply(len)
+    root = heap[0] if heap else None
+    huffman_codes = {}
+    generate_huffman_codes(root, "", huffman_codes)
 
-df.to_csv("../../results/statistical_results/character_analysis.csv", index=False, encoding="utf-8")
+    df["Kod_Huffmana"] = df["Litera"].map(huffman_codes)
+    df["Dlugosc_kodu"] = df["Kod_Huffmana"].apply(len)
 
-entropy = -sum(p * math.log2(p) for p in df["Prawdopodobienstwo"])
-avg_code_length = sum(row["Prawdopodobienstwo"] * row["Dlugosc_kodu"] for _, row in df.iterrows())
-efficiency = (entropy / avg_code_length) * 100
+    df.to_csv(results_dir / "character_analysis.csv", index=False, encoding="utf-8")
 
-wyniki = (
-    f"Entropia (H): {entropy:.4f} bitów/znak\n\n"
-    f"Średnia długość kodu (L): {avg_code_length:.4f} bitów/znak\n\n"
-    f"Efektywność kodowania (H/L): {efficiency:.2f}%\n"
-)
+    entropy = -sum(p * math.log2(p) for p in df["Prawdopodobienstwo"])
+    avg_code_length = sum(row["Prawdopodobienstwo"] * row["Dlugosc_kodu"] for _, row in df.iterrows())
+    efficiency = (entropy / avg_code_length) * 100
 
-with open("../../results/statistical_results/entropy.txt", "w", encoding="utf-8") as text_file:
-    text_file.write(wyniki)
+    wyniki = (
+        f"Entropia (H): {entropy:.4f} bitów/znak\n\n"
+        f"Średnia długość kodu (L): {avg_code_length:.4f} bitów/znak\n\n"
+        f"Efektywność kodowania (H/L): {efficiency:.2f}%\n"
+    )
+
+    with open(results_dir / "entropy.txt", "w", encoding="utf-8") as text_file:
+        text_file.write(wyniki)
+    print(f"Wykonano analizę znaków i zapisano do {results_dir}")
+
+
+if __name__ == "__main__":
+    main()

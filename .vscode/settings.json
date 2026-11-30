@@ -1,0 +1,8 @@
+{
+    "python.analysis.extraPaths": [
+        "src",
+        "src/syntactic_analysis",
+        "src/semantic_analysis",
+        "src/statistical_analysis"
+    ]
+}

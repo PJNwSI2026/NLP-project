@@ -1,27 +1,39 @@
 import re
+from pathlib import Path
 
 
-czech_alphabet = set("aábcčdďeéěfghiíjklmnňoópqrřsštťuúůvwxyýzž")
+def main():
+    project_root = Path(__file__).resolve().parents[2]
+    input_file = project_root / "data" / "czech_modern_200k.txt"
+    output_file = project_root / "data" / "czech_modern_200k_clean.txt"
 
-with open("../../data/czech_modern_200k.txt", "r", encoding="utf-8") as file:
-    text = file.read().lower()
+    czech_alphabet = set("aábcčdďeéěfghiíjklmnňoópqrřsštťuúůvwxyýzž")
 
-text = re.sub(r"\s+", " ", text)
-text = re.sub(r"[^\w\s]", "", text)
+    with open(input_file, "r", encoding="utf-8") as file:
+        text = file.read().lower()
 
-words = text.split()
+    text = re.sub(r"\s+", " ", text)
+    text = re.sub(r"[^\w\s]", "", text)
 
-cleaned_words = []
-for word in words:
-    if any(char.isdigit() for char in word):
-        continue
+    words = text.split()
 
-    if not all(char in czech_alphabet for char in word):
-        continue
+    cleaned_words = []
+    for word in words:
+        if any(char.isdigit() for char in word):
+            continue
 
-    cleaned_words.append(word)
+        if not all(char in czech_alphabet for char in word):
+            continue
 
-final_text = " ".join(cleaned_words)
+        cleaned_words.append(word)
 
-with open("../../data/czech_modern_200k_clean.txt", "w", encoding="utf-8") as file:
-    file.write(final_text)
+    final_text = " ".join(cleaned_words)
+
+    output_file.parent.mkdir(parents=True, exist_ok=True)
+    with open(output_file, "w", encoding="utf-8") as file:
+        file.write(final_text)
+    print(f"Oczyszczono tekst: {output_file}")
+
+
+if __name__ == "__main__":
+    main()

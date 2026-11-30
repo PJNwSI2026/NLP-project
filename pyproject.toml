@@ -1,7 +1,7 @@
 [project]
 name = "czech-nlp"
 version = "0.1.0"
-description = "Add your description here"
+description = "NLP Project - Statistical, Syntactic and Semantic Analysis"
 readme = "README.md"
 authors = [
     { name = "Jakub Bialek", email = "jbialek@student.agh.edu.pl" }
@@ -16,12 +16,12 @@ dependencies = [
 ]
 
 [project.scripts]
-czech-nlp = "czech_nlp:main"
-syntactic = "syntactic.main:main"
-syntactic-gui = "syntactic.gui:main"
+syntactic = "syntactic_analysis.main:main"
+syntactic-gui = "syntactic_analysis.gui:main"
+semantic = "semantic_analysis.main:main"
 
 [build-system]
-requires = ["uv_build>=0.12.23,<0.13.0"]
+requires = ["uv_build>=0.12.23,<0.14.0"]
 build-backend = "uv_build"
 
 [dependency-groups]

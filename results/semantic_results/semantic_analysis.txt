@@ -1,7 +1,7 @@
 ANALIZA SEMANTYCZNA
 
 Przeanalizowano 1046 rzeczowników na podstawie wektorów ze 100 czasownikami.
-Liczba martwych neuronów (które niczego się nie nauczyły): 20 / 50
+Liczba martwych neuronów: 20 / 50
 Zidentyfikowane pola semantyczne: 10
 Globalna czystość semantyczna klastrów: 100.0%
 

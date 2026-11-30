@@ -1,7 +1,10 @@
 from dataclasses import dataclass
 from enum import Enum
 from typing import List, Optional
-from lexicon import Verb, VerbType, Pronoun, Noun, Determiner, Adjective
+try:
+    from syntactic_analysis.lexicon import Verb, VerbType, Pronoun, Noun, Determiner, Adjective
+except ImportError:
+    from lexicon import Verb, VerbType, Pronoun, Noun, Determiner, Adjective
 
 
 class Tense(str, Enum):
