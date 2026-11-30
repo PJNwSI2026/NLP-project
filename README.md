@@ -18,7 +18,7 @@ Analiza pracuje na korpusie tekstowym: pobiera i oczyszcza tekst, a następnie b
 
 Generator tworzy losowe zdania i wykorzystuje leksykon oraz reguły odmiany dla czasów, trybów i strony czynnej lub biernej. Obsługuje czasowniki przechodnie, nieprzechodnie i zwrotne.
 
-- **Kod:** [`src/syntactic_analysis/`](src/syntactic_analysis/) - [`lexicon.py`](src/syntactic_analysis/lexicon.py) zawiera jednostki leksykalne, [`grammar.py`](src/syntactic_analysis/grammar.py) opisuje czasy, tryby, frazy i odmianę, [`generator.py`](src/syntactic_analysis/generator.py) buduje zdania, a [`main.py`](src/syntactic_analysis/main.py) przygotowuje podsumowanie i próbkę zdań. Szczegóły: [`src/syntactic_analysis/README.md`](src/syntactic_analysis/README.md).
+- **Kod:** [`src/syntactic_analysis/`](src/syntactic_analysis/) - [`lexicon.py`](src/syntactic_analysis/lexicon.py) zawiera jednostki leksykalne, [`grammar.py`](src/syntactic_analysis/grammar.py) opisuje czasy, tryby, frazy i odmianę, [`generator.py`](src/syntactic_analysis/generator.py) buduje zdania, [`main.py`](src/syntactic_analysis/main.py) przygotowuje podsumowanie i próbkę zdań, a [`gui.py`](src/syntactic_analysis/gui.py) udostępnia interfejs graficzny (Tkinter) do interaktywnego budowania zdań i podglądu drzewa składniowego. Szczegóły: [`src/syntactic_analysis/README.md`](src/syntactic_analysis/README.md).
 - **Wyniki:** [`results/syntactic_results/`](results/syntactic_results/) zawiera [`syntactic_analysis.txt`](results/syntactic_results/syntactic_analysis.txt) z podsumowaniem leksykonu i przykładami wygenerowanych zdań. Opis wyniku i jego powiązań z kodem: [`results/syntactic_results/README.md`](results/syntactic_results/README.md).
 
 ### 3. Analiza semantyczna
@@ -42,11 +42,14 @@ uv run python analyze_words.py
 uv run python analyze_characters.py
 ```
 
-Wygenerowanie próbki zdań:
+Wygenerowanie próbki zdań (CLI) lub uruchomienie interfejsu graficznego (GUI):
 
 ```bash
-cd src/syntactic_analysis
-uv run python main.py
+# Generowanie raportu tekstowego
+uv run syntactic
+
+# Uruchomienie interfejsu graficznego (GUI)
+uv run syntactic-gui
 ```
 
 Uruchomienie analizy semantycznej:
